@@ -242,6 +242,15 @@ em{font-style:italic;color:var(--terra-d)}
 .riskbox li b{color:var(--ink)}
 .riskbox .empty{font-size:14.5px;color:var(--olive);font-weight:600}
 .summary__actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.sendbox{margin-top:22px;padding:26px 28px}
+.sendbox h3{margin:0 0 6px}
+.sendbox__lead{margin:0 0 16px;color:var(--ink-2);font-size:14px}
+.consent{display:flex;gap:12px;align-items:flex-start;margin:0 0 18px;font-size:14px;line-height:1.45;cursor:pointer}
+.consent input{width:20px;height:20px;margin:1px 0 0;flex:0 0 auto;accent-color:var(--terra-d);cursor:pointer}
+.sendbox__status{margin:14px 0 0;font-size:14px;font-weight:600;min-height:1em}
+.sendbox__status.ok{color:#4f6b3a}
+.sendbox__status.err{color:#a2552f}
+@media (max-width:640px){.sendbox{padding:20px 18px}}
 .disclaimer{margin-top:18px;font-size:12.8px;color:var(--ink-2);max-width:70ch}
 
 /* подвал */
@@ -367,12 +376,23 @@ em{font-style:italic;color:var(--terra-d)}
 
   <section class="card summary" id="summary"></section>
 
+  <section class="card sendbox no-print" id="sendbox">
+    <h3>Отправить ответы специалисту</h3>
+    <p class="sendbox__lead">Ответы придут специалисту автоматически — ничего пересылать не нужно.</p>
+    <label class="consent">
+      <input type="checkbox" id="consent">
+      <span>Я даю согласие на обработку моих персональных данных, в том числе сведений о состоянии здоровья, указанных в опроснике, — для анализа ответов и подготовки рекомендаций по их результатам.</span>
+    </label>
+    <button class="btn btn--primary" type="button" id="send-btn" data-action="send">Отправить ответы</button>
+    <p class="sendbox__status" id="send-status" role="status"></p>
+  </section>
+
   <p class="disclaimer">Опросник — инструмент самонаблюдения, а не диагноз. Он помогает увидеть, где организму не хватает ресурса, и обсудить это со специалистом: врачом, эндокринологом, гинекологом, нутрициологом.</p>
 </main>
 
 <footer class="foot">
   <div class="wrap">
-    Антивозрастной опросник · 7 блоков · 78 вопросов · работает без интернета
+    Антивозрастной опросник · 7 блоков · 78 вопросов
   </div>
 </footer>
 
@@ -832,7 +852,6 @@ function renderSummary(){
     riskHTML+
   '</div>'+
   '<div class="summary__actions no-print">'+
-    '<button class="btn btn--primary" data-action="send">Отправить ответы</button>'+
     '<button class="btn btn--ghost" data-action="print">Печать / сохранить PDF</button>'+
     '<button class="btn btn--ghost" data-action="download">Скачать ответы текстом</button>'+
   '</div>';
@@ -1081,22 +1100,56 @@ function actionReset(){
   window.location.reload();
 }
 
-/* Отправка ответов: на телефоне — меню «Поделиться» с файлом
-   (Telegram, WhatsApp, почта), иначе — скачивание файла. */
+/* Отправка ответов на почту специалиста (FormSubmit). */
+const SEND_TO = atob('dm9semhpbmEuZWthdGVyaW5hQHlhbmRleC5ydQ==');
+function setSendStatus(msg, cls){
+  const el = document.getElementById('send-status');
+  if(!el) return;
+  el.textContent = msg;
+  el.className = 'sendbox__status' + (cls ? ' ' + cls : '');
+}
 function actionSend(){
-  const text = buildText();
-  const fields = readFields();
-  const who = (fields.name || 'ответы').toString().trim().replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, '-');
-  const fname = 'антивозрастной-опросник-' + (who || 'ответы') + '.txt';
-  let file = null;
-  try{ file = new File([text], fname, {type:'text/plain'}); }catch(err){}
-  if(file && navigator.canShare && navigator.canShare({files:[file]})){
-    navigator.share({files:[file], title:'Антивозрастной опросник', text:'Ответы на опросник: ' + (fields.name || '')})
-      .catch(function(){});
+  const consent = document.getElementById('consent');
+  if(!consent || !consent.checked){
+    setSendStatus('Отметьте галочку согласия на обработку персональных данных.', 'err');
     return;
   }
-  actionDownload();
-  window.alert('Файл с ответами скачан — отправьте его специалисту, который дал вам ссылку на опросник.');
+  const fields = readFields();
+  if(!(fields.name || '').trim() || !(fields.contact || '').trim()){
+    setSendStatus('Заполните в начале опросника имя и телефон или e-mail — чтобы специалист мог с вами связаться.', 'err');
+    const f = document.getElementById(!(fields.name || '').trim() ? 'f-name' : 'f-contact');
+    if(f){ f.scrollIntoView({block:'center'}); f.focus(); }
+    return;
+  }
+  const btn = document.getElementById('send-btn');
+  if(btn) btn.disabled = true;
+  setSendStatus('Отправляю…', '');
+  const text = buildText().replace(/^\uFEFF/, '');
+  fetch('https://formsubmit.co/ajax/' + SEND_TO, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+    body: JSON.stringify({
+      _subject: 'Антивозрастной опросник: ' + fields.name.trim(),
+      _template: 'basic',
+      'Имя': fields.name.trim(),
+      'Контакт': fields.contact.trim(),
+      'Согласие на обработку данных': 'дано ' + new Date().toLocaleString('ru-RU'),
+      'Ответы': text
+    })
+  }).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return {ok: r.ok, j: j}; }); })
+    .then(function(res){
+      const ok = res.ok && (res.j.success === true || res.j.success === 'true');
+      if(ok){
+        setSendStatus('Готово — ответы отправлены специалисту. Спасибо!', 'ok');
+      } else {
+        throw new Error('send');
+      }
+    })
+    .catch(function(){
+      if(btn) btn.disabled = false;
+      actionDownload();
+      setSendStatus('Не получилось отправить. Файл с ответами скачан — перешлите его специалисту.', 'err');
+    });
 }
 
 const ACTIONS = { print: actionPrint, download: actionDownload, reset: actionReset, send: actionSend };
