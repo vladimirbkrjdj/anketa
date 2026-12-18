@@ -1100,8 +1100,8 @@ function actionReset(){
   window.location.reload();
 }
 
-/* Отправка ответов на почту специалиста (FormSubmit). */
-const SEND_TO = '592e6b3c4db34e33b2d5d847ea000999';
+/* Отправка ответов на почту специалиста (Web3Forms, публичный ключ формы). */
+const SEND_KEY = '1da81f54-18fc-4047-8e4f-a5170d69acab';
 function setSendStatus(msg, cls){
   const el = document.getElementById('send-status');
   if(!el) return;
@@ -1125,18 +1125,22 @@ function actionSend(){
   if(btn) btn.disabled = true;
   setSendStatus('Отправляю…', '');
   const text = buildText().replace(/^\uFEFF/, '');
-  fetch('https://formsubmit.co/ajax/' + SEND_TO, {
+  const ctrl = ('AbortController' in window) ? new AbortController() : null;
+  const timer = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 30000);
+  fetch('https://api.web3forms.com/submit', {
     method: 'POST',
     headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+    signal: ctrl ? ctrl.signal : undefined,
     body: JSON.stringify({
-      _subject: 'Антивозрастной опросник: ' + fields.name.trim(),
-      _template: 'basic',
+      access_key: SEND_KEY,
+      subject: 'Антивозрастной опросник: ' + fields.name.trim(),
+      from_name: 'Антивозрастной опросник',
       'Имя': fields.name.trim(),
       'Контакт': fields.contact.trim(),
       'Согласие на обработку данных': 'дано ' + new Date().toLocaleString('ru-RU'),
-      'Ответы': text
+      message: text
     })
-  }).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return {ok: r.ok, j: j}; }); })
+  }).then(function(r){ clearTimeout(timer); return r.json().catch(function(){ return {}; }).then(function(j){ return {ok: r.ok, j: j}; }); })
     .then(function(res){
       const ok = res.ok && (res.j.success === true || res.j.success === 'true');
       if(ok){
@@ -1146,6 +1150,7 @@ function actionSend(){
       }
     })
     .catch(function(){
+      clearTimeout(timer);
       if(btn) btn.disabled = false;
       actionDownload();
       setSendStatus('Не получилось отправить. Файл с ответами скачан — перешлите его специалисту.', 'err');
