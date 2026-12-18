@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Антивозрастной опросник · проверка баланса организма</title>
+<meta name="description" content="Антивозрастной опросник: 7 блоков — сон, стресс, физическая нагрузка, детоксикация, печень, месячный цикл, инсулинорезистентность.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C4704F'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ база ============ */
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --cream:#F7F1E8; --cream-2:#F2E8DA; --card:#FFFDF9;
+  --terra:#C4704F; --terra-d:#A2552F; --olive:#6E7F5B; --peach:#E8B48A;
+  --ink:#2E2A26; --ink-2:#6B6157; --line:rgba(46,42,38,.13);
+  --serif:"Lora",Georgia,"Times New Roman",serif;
+  --sans:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --shadow:0 18px 44px -26px rgba(46,42,38,.35);
+}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{
+  margin:0; background:var(--cream); color:var(--ink);
+  font-family:var(--sans); font-size:16px; line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(1100px 520px at 88% -6%, rgba(232,180,138,.34), transparent 62%),
+    radial-gradient(900px 480px at -8% 42%, rgba(110,127,91,.13), transparent 60%);
+  background-repeat:no-repeat;
+}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;margin:0}
+p{margin:0}
+a{color:inherit}
+em{font-style:italic;color:var(--terra-d)}
+
+/* ============ шапка ============ */
+.hero{padding:56px 0 26px;position:relative;overflow:hidden}
+.hero__in{display:grid;grid-template-columns:1.25fr .75fr;gap:34px;align-items:center}
+.eyebrow{
+  font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--terra-d);margin-bottom:16px;display:flex;align-items:center;gap:10px
+}
+.eyebrow::before{content:"";width:26px;height:1.5px;background:var(--terra);display:block}
+.hero h1{font-size:clamp(34px,5.2vw,56px);line-height:1.06}
+.lead{margin-top:18px;font-size:clamp(15px,1.7vw,17.5px);color:var(--ink-2);max-width:50ch}
+.hero__meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{
+  display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;
+  background:rgba(255,253,249,.86);border:1px solid var(--line);
+  font-size:13px;font-weight:600;color:var(--ink-2)
+}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--terra);display:block;font-style:normal}
+.hero__actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero__art{display:flex;justify-content:center}
+.hero__art svg{width:min(100%,320px);height:auto;filter:drop-shadow(0 20px 30px rgba(46,42,38,.10))}
+
+.byline{display:flex;align-items:center;gap:12px;margin-top:22px}
+.byline__ava{
+  width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:linear-gradient(140deg,#C4704F,#A2552F);color:#fff;
+  font-family:var(--serif);font-size:15px;letter-spacing:.05em;
+  box-shadow:0 12px 24px -16px rgba(162,85,47,.95)
+}
+.byline__txt{display:flex;flex-direction:column;line-height:1.32}
+.byline__txt b{font-size:15.5px;font-weight:700}
+.byline__txt span{font-size:13px;color:var(--ink-2)}
+.byline__contacts{display:flex;flex-wrap:wrap;align-items:center;gap:3px 9px;margin-top:5px}
+.byline__contacts a{color:var(--terra-d);font-weight:700;white-space:nowrap;
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;
+  text-decoration-color:rgba(162,85,47,.4);transition:text-decoration-color .15s}
+.byline__contacts a:hover{text-decoration-color:var(--terra-d)}
+.byline__contacts i{font-style:normal;opacity:.4}
+
+/* кнопки */
+.btn{
+  display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:999px;
+  font-family:var(--sans);font-size:14.5px;font-weight:700;cursor:pointer;border:1.5px solid transparent;
+  text-decoration:none;transition:transform .15s, box-shadow .2s, background .2s, color .2s;
+}
+.btn svg{width:17px;height:17px}
+.btn--primary{background:var(--terra);color:#fff;box-shadow:0 14px 26px -14px rgba(162,85,47,.8)}
+.btn--primary:hover{background:var(--terra-d);transform:translateY(-1px)}
+.btn--ghost{background:rgba(255,253,249,.8);color:var(--ink);border-color:var(--line)}
+.btn--ghost:hover{border-color:var(--terra);color:var(--terra-d);background:#fff}
+.btn--sm{padding:9px 15px;font-size:13px}
+
+/* ============ липкая панель прогресса ============ */
+.bar{
+  position:sticky;top:0;z-index:40;
+  background:rgba(247,241,232,.9);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.bar__in{display:flex;align-items:center;gap:18px;padding:11px 20px;max-width:1060px;margin:0 auto}
+.bar__label{font-size:13px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+.bar__label b{color:var(--terra-d);font-size:15px}
+.bar__track{flex:1;height:7px;border-radius:99px;background:rgba(46,42,38,.1);overflow:hidden;min-width:60px}
+.bar__fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--peach),var(--terra));transition:width .45s cubic-bezier(.4,0,.2,1)}
+.bar__actions{display:flex;gap:8px}
+.bar__actions .btn{padding:8px 13px;font-size:12.5px}
+.bar__actions .btn span{display:inline}
+.iconbtn{display:inline-flex;align-items:center;gap:7px}
+.iconbtn svg{width:15px;height:15px}
+
+/* навигация по блокам */
+.nav{display:flex;gap:10px;overflow-x:auto;padding:22px 20px 4px;max-width:1060px;margin:0 auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{
+  flex:none;display:flex;align-items:center;gap:9px;padding:9px 15px 9px 11px;border-radius:999px;
+  background:rgba(255,253,249,.8);border:1px solid var(--line);text-decoration:none;
+  font-size:13.5px;font-weight:600;color:var(--ink-2);transition:.18s
+}
+.nav a:hover{border-color:var(--accent);color:var(--ink);background:#fff}
+.nav a .dot{width:22px;height:22px;border-radius:8px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:700}
+
+/* ============ интро и поля ============ */
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)}
+.intro{padding:28px 30px;margin-top:22px}
+.intro h2{font-size:21px;margin-bottom:14px}
+.intro ul{margin:0;padding-left:0;list-style:none;display:grid;gap:9px}
+.intro li{position:relative;padding-left:26px;font-size:14.6px;color:var(--ink-2)}
+.intro li::before{
+  content:"";position:absolute;left:0;top:8px;width:11px;height:6px;
+  border:2px solid var(--terra);border-width:0 0 2px 2px;transform:rotate(-45deg);border-radius:1px
+}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;padding:26px 30px 30px;margin-top:16px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field label{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.field input{
+  font-family:var(--sans);font-size:15px;color:var(--ink);background:#fff;
+  border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;transition:.18s;width:100%
+}
+.field input:focus{outline:none;border-color:var(--terra);box-shadow:0 0 0 4px rgba(196,112,79,.12)}
+.field .hint{font-size:12.5px;color:var(--ink-2)}
+
+/* ============ секции ============ */
+.sec{margin-top:38px;scroll-margin-top:86px}
+.sec__head{
+  display:grid;grid-template-columns:236px 1fr;gap:26px;align-items:center;
+  padding:20px;border-radius:26px;background:var(--accent-soft);border:1px solid rgba(46,42,38,.07)
+}
+.sec__art{border-radius:22px;overflow:hidden;line-height:0}
+.sec__art svg{width:100%;height:auto;display:block}
+.sec__num{
+  display:inline-block;font-family:var(--serif);font-size:13px;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:8px
+}
+.sec__text h2{font-size:clamp(21px,2.6vw,28px);line-height:1.18}
+.sec__sub{margin-top:9px;font-size:14.8px;color:var(--ink-2);max-width:56ch}
+.sec__stat{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.pill{
+  display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;
+  background:rgba(255,255,255,.75);border:1px solid rgba(46,42,38,.09);
+  font-size:12.8px;font-weight:700;color:var(--ink-2)
+}
+.pill b{color:var(--accent)}
+.pill--ok{color:var(--olive);border-color:rgba(110,127,91,.35);background:rgba(110,127,91,.1)}
+
+/* ============ вопросы ============ */
+.qs{display:grid;gap:12px;margin-top:14px}
+.q{
+  background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:18px 20px 18px 18px;transition:border-color .2s, box-shadow .2s, background .2s
+}
+.q:hover{border-color:rgba(46,42,38,.2)}
+.q.is-answered{border-color:var(--accent);box-shadow:0 10px 26px -22px var(--accent);background:#fff}
+.q__top{display:flex;gap:13px;align-items:flex-start}
+.q__num{
+  flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;
+  background:var(--accent-soft);color:var(--accent);font-size:13.5px;font-weight:700;
+  transition:.2s;font-variant-numeric:tabular-nums
+}
+.q.is-answered .q__num{background:var(--accent);color:#fff}
+.q__text{font-size:15.6px;line-height:1.5;padding-top:1px}
+.q__note{margin:9px 0 0 43px;font-size:13.4px;color:var(--ink-2);font-style:italic}
+.q__note::before{content:"› ";color:var(--accent);font-style:normal;font-weight:700}
+
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0 43px}
+.opt{
+  position:relative;display:inline-flex;align-items:center;gap:10px;cursor:pointer;user-select:none;
+  padding:10px 17px 10px 12px;border:1.5px solid var(--line);border-radius:14px;background:#fff;
+  font-size:14.6px;font-weight:600;color:var(--ink);transition:.16s;min-width:104px
+}
+.opt:hover{border-color:var(--accent);background:var(--accent-soft)}
+.opt.is-on{border-color:var(--accent);background:var(--accent-soft)}
+.opt:focus-within{box-shadow:0 0 0 4px rgba(196,112,79,.16)}
+.opt input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.box{
+  position:relative;flex:none;width:22px;height:22px;border-radius:7px;background:#fff;
+  border:1.6px solid rgba(46,42,38,.3);transition:background .16s, border-color .16s
+}
+.box::after{
+  content:"";position:absolute;left:7px;top:3px;width:5px;height:10px;
+  border:solid #fff;border-width:0 2.2px 2.2px 0;border-radius:1px;
+  transform:rotate(45deg) scale(.3);opacity:0;
+  transition:transform .2s cubic-bezier(.2,.9,.3,1.5), opacity .12s
+}
+.opt input:checked + .box{background:var(--accent);border-color:var(--accent)}
+.opt input:checked + .box::after{transform:rotate(45deg) scale(1);opacity:1}
+
+/* «развёрнутый ответ» */
+.q__detail{margin:14px 0 0 43px;display:none}
+.q__detail.is-visible{display:block;animation:slide .28s ease both}
+@keyframes slide{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.q__detail label{display:block;font-size:12.6px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2);margin-bottom:7px}
+.q textarea,.q input[type=text]{
+  width:100%;font-family:var(--sans);font-size:14.8px;line-height:1.5;color:var(--ink);
+  background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;
+  resize:vertical;transition:.18s
+}
+.q textarea{min-height:74px;overflow:hidden}
+.q textarea:focus,.q input[type=text]:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.q textarea::placeholder,.q input::placeholder{color:rgba(107,97,87,.6)}
+
+/* ============ итоги ============ */
+.summary{margin-top:44px;padding:32px 30px;scroll-margin-top:86px}
+.summary__top{display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center}
+.ring{position:relative;width:132px;height:132px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring__val{
+  position:absolute;inset:0;display:grid;place-items:center;
+  font-family:var(--serif);font-size:30px;font-weight:600;color:var(--ink)
+}
+.ring__val small{font-size:14px;color:var(--ink-2)}
+.summary__top h2{font-size:clamp(22px,2.8vw,30px)}
+.summary__verdict{margin-top:8px;font-size:15px;color:var(--ink-2);max-width:52ch}
+.summary__verdict b{color:var(--terra-d)}
+.bars{display:grid;gap:14px;margin-top:28px}
+.brow{display:grid;grid-template-columns:150px 1fr 74px;gap:14px;align-items:center;font-size:14px}
+.brow__name{font-weight:700}
+.brow__name span{display:block;font-weight:500;font-size:12.4px;color:var(--ink-2)}
+.brow__track{height:9px;border-radius:99px;background:rgba(46,42,38,.08);overflow:hidden}
+.brow__fill{height:100%;width:0;border-radius:99px;background:var(--bc,var(--olive));transition:width .5s cubic-bezier(.4,0,.2,1)}
+.brow__val{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.riskbox{margin-top:28px;padding:22px 24px;border-radius:20px;background:rgba(232,180,138,.16);border:1px solid rgba(196,112,79,.2)}
+.riskbox h3{font-size:18px;margin-bottom:12px}
+.riskbox h4{font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--terra-d);margin:16px 0 8px;font-family:var(--sans);font-weight:700}
+.riskbox ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.riskbox li{font-size:14.4px;color:var(--ink-2)}
+.riskbox li b{color:var(--ink)}
+.riskbox .empty{font-size:14.5px;color:var(--olive);font-weight:600}
+.summary__actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.disclaimer{margin-top:18px;font-size:12.8px;color:var(--ink-2);max-width:70ch}
+
+/* подвал */
+.foot{padding:40px 0 60px;text-align:center;font-size:12.8px;color:var(--ink-2)}
+.foot a{color:var(--terra-d);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(162,85,47,.4)}
+
+/* ============ адаптив ============ */
+@media (max-width:880px){
+  .hero__art{display:none}
+  .hero__in{grid-template-columns:1fr}
+  .sec__head{grid-template-columns:1fr;gap:18px;padding:16px}
+  .sec__art{max-width:300px}
+  .summary__top{grid-template-columns:1fr;gap:18px}
+  .ring{margin:0 auto}
+  .brow{grid-template-columns:1fr;gap:6px}
+  .brow__val{text-align:left}
+  .summary,.intro,.meta{padding-left:20px;padding-right:20px}
+  .bar__label span{display:none}
+  .bar__actions .btn span{display:none}
+}
+@media (max-width:520px){
+  .q{padding:15px}
+  .opts{margin-left:0;gap:8px}
+  .q__note,.q__detail{margin-left:0}
+  .opt{flex:1 1 auto;justify-content:center;min-width:0}
+  .q__text{font-size:15px}
+}
+
+/* ============ печать ============ */
+@media print{
+  @page{size:A4;margin:14mm 12mm}
+  *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
+  body{background:#fff !important;background-image:none !important;font-size:11.5pt}
+  .bar,.nav,.hero__actions,.summary__actions,.no-print{display:none !important}
+  .hero{padding:0 0 6mm}
+  .hero h1{font-size:26pt}
+  .lead{max-width:none}
+  .wrap{max-width:none;padding:0}
+  .card,.q{box-shadow:none}
+  .sec{margin-top:8mm;scroll-margin-top:0}
+  .sec__head{break-inside:avoid;break-after:avoid}
+  .q{break-inside:avoid;margin-bottom:2mm}
+  .q__detail{display:block !important}
+  .q textarea,.q input[type=text],.field input{border:1px solid #ccc !important;background:#fff !important}
+  .q textarea{min-height:auto}
+  .summary{break-before:page;margin-top:0}
+  .opts{margin-top:8px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero__in">
+    <div>
+      <p class="eyebrow">Антивозрастная программа</p>
+      <h1>Антивозрастной<br><em>опросник</em></h1>
+      <p class="lead">Семь блоков о том, как устроен ваш день: сон, стресс, движение, детокс, печень, цикл и чувствительность к инсулину. Отмечайте то, что про вас, — в конце вы увидите карту своего благополучия.</p>
+      <div class="hero__meta">
+        <span class="chip"><i></i>7 блоков</span>
+        <span class="chip"><i></i>78 вопросов</span>
+        <span class="chip"><i></i>≈ 12 минут</span>
+        <span class="chip"><i></i>ответы сохраняются</span>
+      </div>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#anketa">Начать опрос</a>
+        <button class="btn btn--ghost" data-action="print">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+          Печать / PDF
+        </button>
+      </div>
+    </div>
+    <div class="hero__art" id="hero-art"></div>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="bar__in">
+    <div class="bar__label">Заполнено <b id="barPct">0%</b><span> · <span id="barCount">0 из 78</span></span></div>
+    <div class="bar__track"><div class="bar__fill" id="barFill"></div></div>
+    <div class="bar__actions">
+      <button class="btn btn--ghost iconbtn" data-action="print" title="Печать или сохранение в PDF">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+        <span>Печать</span>
+      </button>
+      <button class="btn btn--ghost iconbtn" data-action="download" title="Скачать ответы текстом">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+        <span>Скачать</span>
+      </button>
+      <button class="btn btn--ghost iconbtn" data-action="reset" title="Очистить все ответы">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>Сброс</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<nav class="nav" id="sec-nav"></nav>
+
+<main class="wrap" id="anketa">
+
+  <section class="card intro">
+    <h2>Как отвечать</h2>
+    <ul>
+      <li>Ставьте галочку в квадратике рядом с вариантом «Да» или «Нет» — подходящий отмечается, второй снимается автоматически.</li>
+      <li>Где нужен развёрнутый ответ, появится поле для текста: опишите своими словами, детали важны.</li>
+      <li>В блоках 1–3 «Да» — это скорее про благополучие. В блоках 4–7 «Да» — про признаки, которые стоит обсудить со специалистом.</li>
+      <li>Ответы сохраняются в этом браузере автоматически. В конце — сводка, печать и выгрузка ответов.</li>
+    </ul>
+  </section>
+
+  <section class="card meta" id="meta-fields"></section>
+
+  <div id="sections"></div>
+
+  <section class="card intro" id="comments-block" style="margin-top:38px">
+    <h2>Дополнительные комментарии</h2>
+    <div class="field" style="margin-top:6px">
+      <label for="comments">Всё, что важно добавить: жалобы, препараты, операции, особенности образа жизни</label>
+      <textarea id="comments" data-key="comments" rows="4" placeholder="Например: принимаю витамин D 2000 МЕ с ноября, дважды в год — курс железа…" style="font-family:var(--sans);font-size:14.8px;line-height:1.5;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;resize:vertical;width:100%"></textarea>
+    </div>
+  </section>
+
+  <section class="card summary" id="summary"></section>
+
+  <p class="disclaimer">Опросник — инструмент самонаблюдения, а не диагноз. Он помогает увидеть, где организму не хватает ресурса, и обсудить это со специалистом: врачом, эндокринологом, гинекологом, нутрициологом.</p>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    Антивозрастной опросник · 7 блоков · 78 вопросов · работает без интернета
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+
+/* ==================== ДАННЫЕ ОПРОСНИКА ==================== */
+const SECTIONS = [
+{
+  id:'sleep', num:'01', accent:'#4E5D78', soft:'#E9ECF2', icon:'moon-star', mode:'stroke',
+  short:'Сон', title:'Баланс сна и бодрствования',
+  sub:'Недосып и сбитый режим поднимают кортизол и снижают выработку гормона роста и мелатонина. Уже через несколько недель это видно по лицу — отёки, тусклая кожа, тяга к сладкому и жир на талии: сон — та база, на которой держатся все остальные блоки.',
+  questions:[
+    {t:'Вы засыпаете до 23:00?', good:'yes'},
+    {t:'Последний приём пищи — за 3–4 часа до сна?', good:'yes'},
+    {t:'Вы спите без пробуждений всю ночь: не просыпаетесь в туалет и из-за негромких звуков?', good:'yes'},
+    {t:'Вы спите в полной темноте — без ночников, со шторами блэкаут или в маске для сна?', good:'yes'},
+    {t:'В выходные и будние дни Вы ложитесь и просыпаетесь в одно и то же время?', good:'yes'},
+    {t:'По утрам после пробуждения Вы чувствуете себя отдохнувшей?', good:'yes'},
+    {t:'Вы просыпаетесь без будильника?', good:'yes'},
+    {t:'Вы знаете и используете способы регулирования режима сна и бодрствования при дальних поездках, переездах и смене часовых поясов?', good:'yes', detail:'Какие способы используете?'},
+    {t:'Вы работаете только в дневное время, без ночных смен?', good:'yes'},
+    {t:'Вы засыпаете не дольше, чем за 20 минут?', good:'yes', note:'«Да» — если не дольше 20 минут.'}
+  ]
+},
+{
+  id:'stress', num:'02', accent:'#C4704F', soft:'#FBEDE5', icon:'brain', mode:'stroke',
+  short:'Стресс', title:'Уровень стресса',
+  sub:'Хронический стресс держит кортизол высоким: разрушается коллаген, истончается кожа, выпадают волосы, растёт тяга к сладкому, а клетки изнашиваются быстрее. Организм переходит в режим экономии ресурса — и внешность сдаёт первой.',
+  questions:[
+    {t:'Испытывали ли Вы в последнее время стресс?', good:'no'},
+    {t:'Вы знаете и используете практические инструменты отслеживания уровня стресса: опросники, самоанализ, лабораторную диагностику?', good:'yes', detail:'Какие инструменты используете?'},
+    {t:'Удаётся ли Вам справляться со стрессом в течение дня?', good:'yes'},
+    {t:'Вы не склонны к вспышкам гнева, раздражительности, нервозности?', good:'yes', note:'«Да» — если не склонны.'},
+    {t:'Вы уделяете время любимому хобби в свободное от работы время?', good:'yes'},
+    {t:'Вы владеете практиками для восстановления после стресса?', good:'yes', detail:'Какие практики помогают Вам восстанавливаться?'},
+    {t:'Ваш образ жизни не требует частых перелётов и смены климата?', good:'yes'}
+  ]
+},
+{
+  id:'activity', num:'03', accent:'#6E7F5B', soft:'#EDF1E8', icon:'dumbbell', mode:'stroke', extraIcon:'footprints',
+  short:'Нагрузка', title:'Физическая нагрузка',
+  sub:'Мышцы — главный союзник молодости: они забирают глюкозу из крови, держат кости плотными, а обмен веществ быстрым. Без регулярной нагрузки после 30 лет уходит 3–8% мышечной массы за десятилетие — вместе с силой, осанкой и формой тела.',
+  questions:[
+    {t:'У Вас регулярная физическая нагрузка: 3–4 раза в неделю по 40–60 минут?', good:'yes', detail:'Какие нагрузки и сколько раз в неделю?'},
+    {t:'Разнообразна ли нагрузка в течение недели: аэробная, на поддержание мышечной массы, растяжка?', good:'yes'},
+    {t:'Ходите ли Вы не менее 10 000 шагов в день?', good:'yes'},
+    {t:'Вы занимаетесь только в хорошо проветриваемых помещениях или на свежем воздухе?', good:'yes'},
+    {t:'Вы подбираете физическую нагрузку с учётом Ваших особенностей: возраст, вес, физическая форма, хронические заболевания, тип ожирения или дефицит веса, дефициты?', good:'yes'},
+    {t:'Вы знаете, как регулировать свой рацион до и после нагрузки, чтобы не потерять мышечную массу?', good:'yes'},
+    {t:'Вы даёте себе время для восстановления после силовой тренировки?', good:'yes'}
+  ]
+},
+{
+  id:'detox', num:'04', accent:'#4F8A8B', soft:'#E6F1F1', icon:'droplets', mode:'stroke',
+  short:'Детокс', title:'Нарушение детоксикации',
+  sub:'Запоры, редкое и скудное мочеиспускание, почти полное отсутствие пота — система выделения работает вполсилы. Продукты обмена задерживаются, и кожа со слизистыми берут на себя чужую работу: тусклый цвет, зуд, отёки, воспаления. Внешне это читается как лишние годы.',
+  questions:[
+    {t:'У Вас бывает твёрдый, трудно выходящий стул ежедневно или через день?', good:'no'},
+    {t:'У Вас есть пищевые аллергии или чувствительность к некоторым продуктам, аллергии?', good:'no', detail:'Какие продукты и как проявляется реакция?'},
+    {t:'Для Вас характерны запоры и стул раз в два дня и реже?', good:'no'},
+    {t:'У Вас небольшие по объёму мочеиспускания и всего несколько раз в день, моча тёмная и сильно пахнущая?', good:'no'},
+    {t:'Вы практически никогда по-настоящему не покрываетесь потом?', good:'no'},
+    {t:'Когда Вы пьёте напитки с кофеином, Вы чувствуете нервозность, усиление боли в мышцах и суставах или симптомы гипогликемии — тревожность, учащённое сердцебиение, потоотделение, головокружение?', good:'no'},
+    {t:'У Вас низкая физическая активность в течение дня: совсем нет двигательной активности, сидячая работа?', good:'no'},
+    {t:'Вы часто испытываете кожный зуд — чаще 2–3 раз в неделю или каждый день?', good:'no'},
+    {t:'Вы склонны к образованию пигментных пятен?', good:'no'},
+    {t:'Вы склонны к образованию родинок?', good:'no'},
+    {t:'Вы склонны к отёкам в ногах?', good:'no'}
+  ]
+},
+{
+  id:'liver', num:'05', accent:'#B0723A', soft:'#F7EBE0', icon:'liver', mode:'fill',
+  short:'Печень', title:'Здоровье печени',
+  sub:'Печень — главная «химчистка» организма и центр гормонального обмена: она обезвреживает отработанные гормоны, лекарства и алкоголь. Когда её ресурс на пределе, это видно снаружи — желтоватый оттенок кожи, сосудистые звёздочки, растяжки, сухость и вес, который не уходит.',
+  questions:[
+    {t:'Вы используете ежедневно медикаментозные препараты или большое количество БАД одновременно?', good:'no', detail:'Какие препараты и БАД, как долго принимаете?'},
+    {t:'Вы регулярно пользуетесь жаропонижающими во время простуды (парацетамол, колдрекс и др.)?', good:'no'},
+    {t:'Вы употребляете алкоголь чаще, чем 1 раз в неделю?', good:'no'},
+    {t:'У Вас резкий запах пота?', good:'no'},
+    {t:'У Вас есть неприятный запах изо рта?', good:'no'},
+    {t:'У Вас есть лишний вес?', good:'no'},
+    {t:'Объём талии превышает 80 см?', good:'no', detail:'Укажите объём талии (см) и вес (кг)'},
+    {t:'Вы используете в питании заменители сахара, фруктозные сиропы и продукты питания с добавлением фруктозы?', good:'no'},
+    {t:'Вы ежедневно употребляете несколько стаканов фруктового сока?', good:'no'},
+    {t:'У Вас сухая кожа, волосы?', good:'no'},
+    {t:'Вы склонны к образованию растяжек?', good:'no'},
+    {t:'На коже есть сосудистая сеточка, сосудистые звёздочки либо красные точки (места выхода сосудов на поверхность кожи)?', good:'no'},
+    {t:'Вы испытываете боль или дискомфорт в правом подреберье, особенно после приёма жирной пищи?', good:'no'},
+    {t:'Вы наблюдаете у себя жёлтые склеры? Отмечаете, что на фоне других людей имеете более жёлтый оттенок кожи?', good:'no'},
+    {t:'Утром у Вас нет аппетита?', good:'no'},
+    {t:'Вы испытываете вздутие живота через час после приёма пищи?', good:'no'},
+    {t:'Вы ощущаете горечь во рту, на языке?', good:'no'},
+    {t:'Вы быстро становитесь раздражительным, часто испытываете слабость и утомление?', good:'no'}
+  ]
+},
+{
+  id:'cycle', num:'06', accent:'#A9668A', soft:'#F7E9F0', icon:'moon', mode:'stroke', art:'phases',
+  short:'Цикл', title:'Месячный цикл',
+  sub:'Ровный цикл — один из главных маркеров гормонального здоровья: эстрогены и прогестерон защищают кожу, кости, сосуды и мозг. Задержки, скудные месячные, тяжёлый ПМС и ранние симптомы климакса говорят, что гормоны сдают позиции, а старение ускоряется.',
+  questions:[
+    {t:'Какова длительность Вашего цикла?', type:'text', placeholder:'Например: 28 дней', note:'Укажите, сколько дней проходит от первого дня месячных до первого дня следующих.'},
+    {t:'Месячные наступают без задержек и без преждевременного начала — день в день?', good:'yes'},
+    {t:'Бывают ли сгустки крови при месячных?', good:'no', detail:'Опишите, какие сгустки и в какие дни цикла появляются'},
+    {t:'Принимаете ли Вы гормональную терапию?', good:null, detail:'Какие препараты и как долго?'},
+    {t:'Есть ли у Вас симптомы ПМС?', type:'pick', risk:true,
+      options:['Раздражительность','Усталость','Сильное вздутие живота','Боль внизу живота','Болезненность груди','Сильная тяга к сладкому, долго не проходящая'],
+      detail:'Дополните, если есть другие симптомы'},
+    {t:'Есть ли сухость влагалища, дискомфорт при половой жизни?', good:'no'},
+    {t:'Появляется ли ночная потливость перед месячными или во время них?', good:'no'},
+    {t:'Есть ли мажущие выделения коричневого цвета перед месячными и после них?', good:'no'},
+    {t:'Уменьшился ли объём месячных по сравнению с предыдущими циклами?', good:'no', note:'Например: раньше нужны были ночные прокладки, а теперь достаточно ежедневных.'},
+    {t:'Были ли случаи, когда месячные отсутствовали несколько месяцев (кроме беременности)?', good:'no', detail:'Когда это было и на сколько месяцев?'}
+  ]
+},
+{
+  id:'insulin', num:'07', accent:'#7A6AA8', soft:'#EDEBF6', icon:'syringe', mode:'stroke',
+  short:'Инсулин', title:'Инсулинорезистентность',
+  sub:'Когда клетки перестают слышать инсулин, глюкоза и инсулин в крови держатся на высоком уровне: жир уходит на талию, кожа темнеет в складках, растут папилломы, поднимается давление. Это один из самых ранних механизмов старения — и один из самых обратимых.',
+  questions:[
+    {t:'Отложение жира в области талии (объём талии > 80 см)?', good:'no'},
+    {t:'Чувство голода через короткое время после еды?', good:'no'},
+    {t:'Рассеянность, головокружение, общая слабость и упадок сил?', good:'no'},
+    {t:'Отёки?', good:'no'},
+    {t:'Повышенное потоотделение, особенно в ночное время суток?', good:'no'},
+    {t:'Сухость во рту, несмотря на постоянную жажду и употребление большого количества жидкости?', good:'no'},
+    {t:'Избирательность в еде, меняются вкусовые предпочтения, «тянет» на сладкую / «вкусную» пищу?', good:'no'},
+    {t:'Повышенное артериальное давление?', good:'no'},
+    {t:'Нарушение менструального цикла, образование кист (СПКЯ, кисты молочных желёз и т. д.)?', good:'no'},
+    {t:'Акне?', good:'no'},
+    {t:'Красные пятна на груди и шее, которые могут сопровождаться зудом?', good:'no'},
+    {t:'Тёмные локти, колени, естественные складки на теле (чёрный акантоз)?', good:'no'},
+    {t:'Множественные папилломы и кератомы?', good:'no'},
+    {t:'Гирсутизм — избыточный рост волос на лице и/или на теле: на груди, возле ареолы соска, на спине, бёдрах, низу живота, над верхней губой, на подбородке?', good:'no'},
+    {t:'Андрогенная алопеция — прогрессирующая потеря волос на голове?', good:'no'}
+  ]
+}
+];
+
+const TOTAL_Q = SECTIONS.reduce((n,s)=>n+s.questions.length,0);
+
+/* ==================== ИКОНКИ ==================== */
+const ICONS = {
+  'moon-star':{vb:24,inner:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9"/><path d="M20 3v4"/><path d="M22 5h-4"/>'},
+  'brain':{vb:24,inner:'<path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/>'},
+  'dumbbell':{vb:24,inner:'<path d="M14.4 14.4 9.6 9.6"/><path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"/><path d="m21.5 21.5-1.4-1.4"/><path d="M3.9 3.9 2.5 2.5"/><path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 0 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"/>'},
+  'footprints':{vb:24,inner:'<path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"/><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"/>'},
+  'droplets':{vb:24,inner:'<path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/>'},
+  'syringe':{vb:24,inner:'<path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/>'},
+  'moon':{vb:24,inner:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>'},
+  'liver':{vb:48,inner:'<path fill-rule="evenodd" clip-rule="evenodd" d="M18 30.707C17.0781 31.0885 16.0352 31.3613 14.6885 31.3613C12.8526 31.3613 12.2458 32.8297 11.6009 34.3903C10.8697 36.1599 10.0895 38.0479 7.41312 38.0479C2.37634 38.0479 3.61914 22.5479 6.61916 16.5479C9.61919 10.5479 13.7245 10.0479 22.1192 10.0479C27.2615 10.0479 28.5655 10.8319 29.5758 11.4395C30.2149 11.8238 30.7364 12.1374 32.0374 12.1374C33.3805 12.1374 35.2609 11.7362 37.1413 11.335C39.9619 10.7332 42.7825 10.1315 43.7898 10.8837C45.4687 12.1374 40.432 21.3314 35.3952 21.3314C32.8027 21.3314 31.2481 23.1899 29.7392 24.9937C28.3166 26.6944 26.9347 28.3464 24.762 28.3464C22.6699 28.3464 21.311 29.0047 20 29.7061V39.5479H18V30.707ZM8.69292 35.6058C8.47288 35.8312 8.15654 36.0479 7.41312 36.0479H7.41083C7.35819 36.0479 7.31753 36.0479 7.21331 35.9452C7.06443 35.7986 6.8432 35.4767 6.62867 34.8677C6.19706 33.6425 5.97531 31.7877 6.00219 29.5721C6.05609 25.1293 7.08823 20.0818 8.40801 17.4423C9.7236 14.8111 11.1431 13.6011 13.0187 12.9314C15.091 12.1915 17.867 12.0479 22.1192 12.0479C22.4358 12.0479 22.7355 12.051 23.0192 12.0568C22.1361 13.1859 21.6549 14.4264 21.3967 15.502C21.1898 16.3644 21.1212 17.1377 21.104 17.6968C21.0953 17.9773 21.0996 18.2065 21.1063 18.3695C21.1097 18.451 21.1137 18.5161 21.1171 18.563L21.12 18.602L21.1215 18.6195L21.1231 18.6371L21.1237 18.6431L21.124 18.6465C21.124 18.6469 21.1241 18.6474 22.1191 18.5479C23.1142 18.4484 23.1142 18.4487 23.1142 18.4491L23.1119 18.4191C23.1099 18.3916 23.1071 18.3469 23.1046 18.2868C23.0996 18.1665 23.096 17.9856 23.103 17.7583C23.1171 17.3017 23.1735 16.6688 23.3415 15.9687C23.6443 14.7069 24.2935 13.2816 25.6646 12.2314C27.0451 12.408 27.6744 12.6758 28.0486 12.8693C28.2163 12.956 28.3581 13.0412 28.5502 13.1565L28.6079 13.1912C28.8138 13.3147 29.0948 13.4822 29.4246 13.632C30.1563 13.9642 30.9609 14.1374 32.0374 14.1374C33.0791 14.1374 34.2867 13.948 35.4295 13.7297C36.117 13.5983 36.872 13.4374 37.6006 13.2821C38.0667 13.1828 38.5224 13.0857 38.9423 13.0002C40.0902 12.7664 41.0754 12.5959 41.8452 12.5466C41.8838 12.5441 41.9212 12.542 41.9573 12.5402C41.7061 13.3297 41.1912 14.3795 40.46 15.4488C39.709 16.547 38.7994 17.5638 37.8539 18.2858C36.8904 19.0217 36.0515 19.3314 35.3952 19.3314C31.8714 19.3314 29.7796 21.8299 28.3949 23.4838L28.2639 23.6402C27.5199 24.5286 26.9555 25.2025 26.3463 25.6952C25.7756 26.1567 25.2963 26.3464 24.762 26.3464C22.723 26.3464 21.2212 26.8734 20 27.4589V23.0479C20 22.6526 20.195 22.2841 20.5335 21.9879C20.8909 21.6752 21.2902 21.5479 21.5 21.5479V19.5479C20.7098 19.5479 19.8591 19.9205 19.2165 20.4828C18.5727 21.0461 18.0298 21.8962 18.0012 22.9597H12.9072C10.5179 22.9597 7.65081 24.0112 10.5179 26.1135C12.5977 27.6385 16.186 26.4249 18 25.6433V28.5027C16.9811 29.0186 16.0552 29.3613 14.6885 29.3613C12.9882 29.3613 11.8003 30.1533 11.0098 31.2027C10.4285 31.9744 10.028 32.9519 9.74132 33.6517C9.73622 33.6642 9.73111 33.6767 9.72608 33.689C9.69086 33.7749 9.65739 33.8564 9.62554 33.9325C9.27146 34.7786 9.0088 35.2823 8.69292 35.6058Z" fill="currentColor"/>'}
+};
+
+/* ==================== ИЛЛЮСТРАЦИИ ==================== */
+const SPARK = 'M0 -7 C1.2 -2.2 2.2 -1.2 7 0 C2.2 1.2 1.2 2.2 0 7 C-1.2 2.2 -2.2 1.2 -7 0 C-2.2 -1.2 -1.2 -2.2 0 -7 Z';
+function sparkle(x,y,s,color,o){
+  return '<g transform="translate('+x+','+y+') scale('+s+')" opacity="'+o+'"><path d="'+SPARK+'" fill="'+color+'"/></g>';
+}
+function artSvg(sec){
+  const a = sec.accent, id = sec.id;
+  let head =
+    '<defs>'+
+      '<linearGradient id="ag-'+id+'" x1="0" y1="0" x2="1" y2="1">'+
+        '<stop offset="0" stop-color="'+a+'" stop-opacity=".22"/>'+
+        '<stop offset="1" stop-color="'+a+'" stop-opacity=".05"/>'+
+      '</linearGradient>'+
+      '<radialGradient id="ah-'+id+'" cx=".5" cy=".5" r=".5">'+
+        '<stop offset="0" stop-color="'+a+'" stop-opacity=".2"/>'+
+        '<stop offset="1" stop-color="'+a+'" stop-opacity="0"/>'+
+      '</radialGradient>'+
+    '</defs>'+
+    '<rect x="4" y="4" width="312" height="192" rx="30" fill="url(#ag-'+id+')"/>'+
+    '<circle cx="256" cy="44" r="42" fill="#fff" opacity=".5"/>'+
+    '<circle cx="62" cy="168" r="34" fill="#fff" opacity=".42"/>'+
+    '<circle cx="160" cy="100" r="68" fill="url(#ah-'+id+')"/>'+
+    '<circle cx="160" cy="100" r="80" fill="none" stroke="'+a+'" stroke-opacity=".28" stroke-width="1.4" stroke-dasharray="2 9"/>';
+
+  let body = '';
+  if(sec.art === 'phases'){
+    const r = 15;
+    const dots = [[94,122,'full'],[138,98,'half'],[182,98,'cres'],[226,122,'ring']];
+    body += '<path d="M68 152 Q160 112 252 152" fill="none" stroke="'+a+'" stroke-opacity=".32" stroke-width="1.4" stroke-dasharray="3 8"/>';
+    dots.forEach((d,i)=>{
+      const cx=d[0], cy=d[1];
+      if(d[2]==='full') body += '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+a+'" opacity=".9"/>';
+      if(d[2]==='ring') body += '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+a+'" stroke-opacity=".55" stroke-width="1.6"/>';
+      if(d[2]==='half') body += '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+a+'" opacity=".9" mask="url(#hm-'+id+')"/>';
+      if(d[2]==='cres') body += '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+a+'" opacity=".9" mask="url(#cm-'+id+')"/>';
+    });
+    head += '<mask id="hm-'+id+'" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="200">'+
+              '<rect x="0" y="0" width="138" height="200" fill="#fff"/></mask>'+
+            '<mask id="cm-'+id+'" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="200">'+
+              '<rect x="0" y="0" width="320" height="200" fill="#fff"/>'+
+              '<circle cx="190" cy="94" r="13" fill="#000"/></mask>';
+  } else {
+    const ic = ICONS[sec.icon] || ICONS['moon-star'];
+    const size = (sec.icon === 'liver') ? 106 : 92;
+    const x = (320 - size)/2, y = 100 - size/2 - 4;
+    const sc = size/ic.vb;
+    const attrs = (sec.mode === 'fill')
+      ? 'fill="none" stroke="none"'
+      : 'fill="none" stroke="'+a+'" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"';
+    body += '<g transform="translate('+x+','+y+') scale('+sc+')" style="color:'+a+'" '+attrs+'>'+ic.inner+'</g>';
+    if(sec.extraIcon){
+      const ex = ICONS[sec.extraIcon];
+      body += '<g transform="translate(214,116) scale(2.2)" opacity=".33" style="color:'+a+'" stroke="'+a+'" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+ex.inner+'</g>';
+    }
+  }
+  body += sparkle(66,58,1.1,a,.55) + sparkle(262,146,1.4,a,.4) + sparkle(240,66,.7,a,.5);
+  return '<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" focusable="false">'+head+body+'</svg>';
+}
+
+function heroArt(){
+  const colors = SECTIONS.map(s=>s.accent);
+  const radii  = [15,11,17,12,16,11,14];
+  let dots = '';
+  for(let i=0;i<7;i++){
+    const ang = (-90 + i*51.4286) * Math.PI/180;
+    const cx = 160 + Math.cos(ang)*118, cy = 160 + Math.sin(ang)*118;
+    dots += '<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="'+radii[i]+'" fill="'+colors[i]+'"/>';
+  }
+  return '<svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">'+
+    '<defs><radialGradient id="hg" cx=".5" cy=".5" r=".5">'+
+      '<stop offset="0" stop-color="#E8B48A" stop-opacity=".55"/>'+
+      '<stop offset="1" stop-color="#E8B48A" stop-opacity="0"/></radialGradient></defs>'+
+    '<circle cx="160" cy="160" r="120" fill="none" stroke="#C4704F" stroke-opacity=".3" stroke-width="1.5" stroke-dasharray="2 10"/>'+
+    '<circle cx="160" cy="160" r="76" fill="url(#hg)"/>'+
+    dots+
+    '<g transform="translate(160,160) scale(2.6)" opacity=".55"><path d="'+SPARK+'" fill="#C4704F"/></g>'+
+  '</svg>';
+}
+
+/* ==================== РАЗМЕТКА ==================== */
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+function navHTML(){
+  return SECTIONS.map(function(s){
+    return '<a href="#'+s.id+'" style="--accent:'+s.accent+'">'+
+      '<span class="dot">'+s.num+'</span>'+esc(s.short)+'</a>';
+  }).join('');
+}
+
+function metaHTML(){
+  return ''+
+  '<div class="field"><label for="f-name">Фамилия и имя</label>'+
+    '<input id="f-name" type="text" data-key="name" placeholder="Иванова Мария" autocomplete="name"></div>'+
+  '<div class="field"><label for="f-dob">Дата рождения</label>'+
+    '<input id="f-dob" type="date" data-key="dob"><span class="hint" id="age-hint">&nbsp;</span></div>'+
+  '<div class="field"><label for="f-date">Дата заполнения</label>'+
+    '<input id="f-date" type="date" data-key="filldate"></div>'+
+  '<div class="field"><label for="f-contact">Телефон или e-mail</label>'+
+    '<input id="f-contact" type="text" data-key="contact" placeholder="для связи по результатам"></div>';
+}
+
+function questionHTML(sec, q, i){
+  const qid = sec.id + '-' + (i+1);
+  const type = q.type || 'yn';
+  let inner = '';
+
+  if(type === 'yn'){
+    inner += '<div class="opts">'+
+      '<label class="opt"><input type="checkbox" data-qid="'+qid+'" data-val="yes" data-excl="1"><span class="box"></span><span>Да</span></label>'+
+      '<label class="opt"><input type="checkbox" data-qid="'+qid+'" data-val="no" data-excl="1"><span class="box"></span><span>Нет</span></label>'+
+    '</div>';
+    if(q.note) inner += '<p class="q__note">'+esc(q.note)+'</p>';
+    if(q.detail){
+      inner += '<div class="q__detail" data-detail-for="'+qid+'">'+
+        '<label for="'+qid+'-note">'+esc(q.detail)+'</label>'+
+        '<textarea id="'+qid+'-note" data-key="'+qid+'-note" rows="2" placeholder="Опишите своими словами…"></textarea>'+
+      '</div>';
+    }
+  } else if(type === 'pick'){
+    inner += '<div class="opts">'+
+      q.options.map(function(o,oi){
+        return '<label class="opt"><input type="checkbox" data-qid="'+qid+'" data-val="'+oi+'"><span class="box"></span><span>'+esc(o)+'</span></label>';
+      }).join('')+
+      '<label class="opt"><input type="checkbox" data-qid="'+qid+'" data-val="none" data-excl="1" data-none="1"><span class="box"></span><span>Ничего из перечисленного</span></label>'+
+    '</div>';
+    if(q.note) inner += '<p class="q__note">'+esc(q.note)+'</p>';
+    if(q.detail){
+      inner += '<div class="q__detail is-visible">'+
+        '<label for="'+qid+'-note">'+esc(q.detail)+'</label>'+
+        '<textarea id="'+qid+'-note" data-key="'+qid+'-note" rows="2" placeholder="Опишите своими словами…"></textarea>'+
+      '</div>';
+    }
+  } else if(type === 'text'){
+    inner += '<div class="q__detail is-visible">'+
+      '<label for="'+qid+'" class="sr-only" style="position:absolute;left:-9999px">'+esc(q.t)+'</label>'+
+      '<input id="'+qid+'" type="text" data-key="'+qid+'" placeholder="'+esc(q.placeholder||'Ваш ответ')+'">'+
+    '</div>';
+    if(q.note) inner += '<p class="q__note">'+esc(q.note)+'</p>';
+    if(q.detail){
+      inner += '<div class="q__detail is-visible">'+
+        '<label for="'+qid+'-note">'+esc(q.detail)+'</label>'+
+        '<textarea id="'+qid+'-note" data-key="'+qid+'-note" rows="2" placeholder="Опишите своими словами…"></textarea>'+
+      '</div>';
+    }
+  }
+
+  return '<article class="q" data-qid="'+qid+'">'+
+    '<div class="q__top"><span class="q__num">'+(i+1)+'</span><p class="q__text">'+esc(q.t)+'</p></div>'+
+    inner+
+  '</article>';
+}
+
+function sectionHTML(sec){
+  return '<section class="sec" id="'+sec.id+'" style="--accent:'+sec.accent+';--accent-soft:'+sec.soft+'">'+
+    '<header class="sec__head">'+
+      '<div class="sec__art">'+artSvg(sec)+'</div>'+
+      '<div class="sec__text">'+
+        '<span class="sec__num">Блок '+sec.num+'</span>'+
+        '<h2>'+esc(sec.title)+'</h2>'+
+        '<p class="sec__sub">'+esc(sec.sub)+'</p>'+
+        '<div class="sec__stat">'+
+          '<span class="pill" data-stat="'+sec.id+'">Отвечено <b>0</b> из '+sec.questions.length+'</span>'+
+          '<span class="pill" data-score="'+sec.id+'">Индекс: <b>—</b></span>'+
+        '</div>'+
+      '</div>'+
+    '</header>'+
+    '<div class="qs">'+sec.questions.map(function(q,i){return questionHTML(sec,q,i);}).join('')+'</div>'+
+  '</section>';
+}
+
+function sectionsHTML(){
+  return SECTIONS.map(sectionHTML).join('');
+}
+
+/* ==================== СОСТОЯНИЕ ==================== */
+const STORE_KEY = 'antivozrast-oprosnik-v1';
+
+function readAnswers(){
+  const out = {};
+  document.querySelectorAll('input[data-qid]').forEach(function(inp){
+    if(!inp.checked) return;
+    const qid = inp.dataset.qid, val = inp.dataset.val;
+    if(val === 'yes' || val === 'no'){ out[qid] = {yn: val}; }
+    else {
+      const rec = out[qid] || (out[qid] = {picks: []});
+      rec.picks.push(val);
+    }
+  });
+  return out;
+}
+
+function readFields(){
+  const out = {};
+  document.querySelectorAll('[data-key]').forEach(function(el){ out[el.dataset.key] = el.value; });
+  return out;
+}
+
+function evaluate(ans, fields){
+  ans = ans || readAnswers();
+  fields = fields || readFields();
+  let answeredTotal = 0, scoredCount = 0, goodCount = 0;
+  const per = [];
+
+  SECTIONS.forEach(function(sec){
+    let answered = 0, sCount = 0, sGood = 0;
+    const risks = [];
+    sec.questions.forEach(function(q, i){
+      const qid = sec.id + '-' + (i+1);
+      const type = q.type || 'yn';
+      if(type === 'yn'){
+        const rec = ans[qid];
+        if(!rec) return;
+        answered++;
+        if(q.good){
+          sCount++;
+          if(rec.yn === q.good) sGood++;
+          else risks.push(q.t);
+        }
+      } else if(type === 'pick'){
+        const rec = ans[qid];
+        if(!rec) return;
+        answered++;
+        const picked = rec.picks.filter(function(p){return p !== 'none';});
+        if(picked.length){
+          risks.push(q.t + ' — ' + picked.map(function(p){return q.options[+p];}).join(', '));
+        }
+      } else if(type === 'text'){
+        if((fields[qid] || '').trim().length > 0) answered++;
+      }
+    });
+    answeredTotal += answered;
+    scoredCount += sCount;
+    goodCount += sGood;
+    per.push({
+      sec: sec, answered: answered, total: sec.questions.length,
+      score: sCount ? Math.round(sGood / sCount * 100) : null,
+      risks: risks
+    });
+  });
+
+  return {
+    per: per,
+    answeredTotal: answeredTotal,
+    pctAnswered: TOTAL_Q ? Math.round(answeredTotal / TOTAL_Q * 100) : 0,
+    score: scoredCount ? Math.round(goodCount / scoredCount * 100) : 0,
+    scoredCount: scoredCount
+  };
+}
+
+/* ==================== ОТРИСОВКА ИТОГОВ ==================== */
+function verdictText(score, scored){
+  if(!scored) return 'Ответьте на вопросы — и здесь появится сводка по всем семи блокам.';
+  if(score >= 85) return 'Многое уже работает на Вас. Задача — удержать режим и вовремя замечать сбои.';
+  if(score >= 70) return 'Хорошая база с точками роста: посмотрите блоки, где индекс ниже 70%.';
+  if(score >= 50) return 'Есть заметные зоны напряжения. Стоит обсудить их со специалистом и начать с одного-двух шагов.';
+  return 'Много сигналов, которые организм подаёт одновременно. Это повод не ждать, а показаться врачу и начать с базовых привычек.';
+}
+
+function renderSummary(){
+  const st = evaluate();
+  const arc = 2 * Math.PI * 52;
+
+  const bars = st.per.map(function(r){
+    const pct = r.score === null ? 0 : r.score;
+    const color = r.score === null ? '#C9C0B4' : (r.score >= 80 ? 'var(--olive)' : (r.score >= 60 ? '#C99A4E' : 'var(--terra)'));
+    return '<div class="brow" style="--bc:'+color+'">'+
+      '<div class="brow__name">'+esc(r.sec.title)+'<span>отвечено '+r.answered+' из '+r.total+'</span></div>'+
+      '<div class="brow__track"><div class="brow__fill" style="width:'+pct+'%"></div></div>'+
+      '<div class="brow__val">'+(r.score === null ? '—' : r.score + '%')+'</div>'+
+    '</div>';
+  }).join('');
+
+  let riskHTML = '';
+  const withRisks = st.per.filter(function(r){ return r.risks.length > 0; });
+  if(withRisks.length){
+    riskHTML = withRisks.map(function(r){
+      return '<h4>Блок '+r.sec.num+' · '+esc(r.sec.title)+' ('+r.risks.length+')</h4>'+
+        '<ul>'+r.risks.map(function(t){ return '<li>'+esc(t)+'</li>'; }).join('')+'</ul>';
+    }).join('');
+  } else {
+    riskHTML = '<p class="empty">Ни одного «рискованного» ответа — либо всё отмечено благополучно, либо вопросы ещё не отвечены.</p>';
+  }
+
+  return ''+
+  '<div class="summary__top">'+
+    '<div class="ring">'+
+      '<svg viewBox="0 0 120 120" aria-hidden="true">'+
+        '<circle cx="60" cy="60" r="52" fill="none" stroke="rgba(46,42,38,.1)" stroke-width="10"/>'+
+        '<circle cx="60" cy="60" r="52" fill="none" stroke="'+(st.score>=70?'var(--olive)':'var(--terra)')+'" stroke-width="10" stroke-linecap="round" '+
+          'stroke-dasharray="'+arc.toFixed(1)+'" stroke-dashoffset="'+(arc * (1 - st.score/100)).toFixed(1)+'"/>'+
+      '</svg>'+
+      '<div class="ring__val">'+st.score+'<small>%</small></div>'+
+    '</div>'+
+    '<div>'+
+      '<h2>Индекс благополучия: '+st.score+'%</h2>'+
+      '<p class="summary__verdict">'+esc(verdictText(st.score, st.scoredCount))+' '+
+        'Отвечено <b>'+st.answeredTotal+'</b> из '+TOTAL_Q+' вопросов.</p>'+
+    '</div>'+
+  '</div>'+
+  '<div class="bars">'+bars+'</div>'+
+  '<div class="riskbox">'+
+    '<h3>Ответы, которые стоит обсудить со специалистом</h3>'+
+    riskHTML+
+  '</div>'+
+  '<div class="summary__actions no-print">'+
+    '<button class="btn btn--primary" data-action="send">Отправить ответы</button>'+
+    '<button class="btn btn--ghost" data-action="print">Печать / сохранить PDF</button>'+
+    '<button class="btn btn--ghost" data-action="download">Скачать ответы текстом</button>'+
+  '</div>';
+
+}
+
+/* ==================== ОБНОВЛЕНИЕ ИНТЕРФЕЙСА ==================== */
+function updateUI(){
+  const st = evaluate();
+
+  document.getElementById('barPct').textContent = st.pctAnswered + '%';
+  document.getElementById('barCount').textContent = st.answeredTotal + ' из ' + TOTAL_Q;
+  document.getElementById('barFill').style.width = st.pctAnswered + '%';
+
+  st.per.forEach(function(r){
+    const pill = document.querySelector('[data-stat="'+r.sec.id+'"]');
+    if(pill) pill.innerHTML = 'Отвечено <b>'+r.answered+'</b> из '+r.total;
+    const sc = document.querySelector('[data-score="'+r.sec.id+'"]');
+    if(sc) sc.innerHTML = 'Индекс: <b>'+(r.score === null ? '—' : r.score + '%')+'</b>';
+  });
+
+  document.getElementById('summary').innerHTML = renderSummary();
+  bindActions();
+
+  const hint = document.getElementById('age-hint');
+  if(hint){
+    const dob = document.querySelector('[data-key="dob"]').value;
+    hint.textContent = dob ? ageText(dob) : '\u00A0';
+  }
+}
+
+function ageText(iso){
+  const d = new Date(iso);
+  if(isNaN(d.getTime())) return '\u00A0';
+  const now = new Date();
+  let age = now.getFullYear() - d.getFullYear();
+  const m = now.getMonth() - d.getMonth();
+  if(m < 0 || (m === 0 && now.getDate() < d.getDate())) age--;
+  if(age < 0 || age > 120) return '\u00A0';
+  return 'Возраст: ' + age + ' ' + plural(age, ['год','года','лет']);
+}
+
+function plural(n, forms){
+  const a = Math.abs(n) % 100, b = a % 10;
+  if(a > 10 && a < 20) return forms[2];
+  if(b > 1 && b < 5) return forms[1];
+  if(b === 1) return forms[0];
+  return forms[2];
+}
+
+/* ==================== СОБЫТИЯ ==================== */
+function syncOpt(input){
+  const opt = input.closest('.opt');
+  if(opt) opt.classList.toggle('is-on', input.checked);
+}
+
+function syncQuestion(qid){
+  const card = document.querySelector('.q[data-qid="'+qid+'"]');
+  if(!card) return;
+  const any = Array.prototype.some.call(card.querySelectorAll('input[data-qid]'), function(i){ return i.checked; });
+  const textEl = card.querySelector('input[type="text"][data-key]');
+  if(textEl && textEl.value.trim().length) { card.classList.add('is-answered'); }
+  else if(any) card.classList.add('is-answered');
+  else card.classList.remove('is-answered');
+
+  const detail = card.querySelector('.q__detail[data-detail-for]');
+  if(detail) detail.classList.toggle('is-visible', any);
+}
+
+function onChange(e){
+  const inp = e.target;
+  if(inp.matches('input[type="checkbox"][data-qid]')){
+    const grp = inp.closest('.opts');
+    if(inp.dataset.excl === '1'){
+      grp.querySelectorAll('input[type="checkbox"]').forEach(function(o){ if(o !== inp) o.checked = false; });
+    } else {
+      const none = grp.querySelector('input[data-none="1"]');
+      if(none) none.checked = false;
+    }
+    grp.querySelectorAll('input[type="checkbox"]').forEach(syncOpt);
+    syncQuestion(inp.dataset.qid);
+  }
+  refresh();
+}
+
+function onInput(e){
+  const el = e.target;
+  if(el.tagName === 'TEXTAREA') autoGrow(el);
+  if(el.matches('[data-key]')){
+    const card = el.closest('.q');
+    if(card && card.dataset.qid && el.dataset.key === card.dataset.qid){
+      const any = Array.prototype.some.call(card.querySelectorAll('input[data-qid]'), function(i){ return i.checked; });
+      const filled = (el.value || '').trim().length > 0;
+      card.classList.toggle('is-answered', any || filled);
+    }
+  }
+  refresh();
+}
+
+function autoGrow(el){
+  el.style.height = 'auto';
+  el.style.height = Math.max(el.scrollHeight, 74) + 'px';
+}
+
+let saveTimer = null;
+function refresh(){
+  updateUI();
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(save, 350);
+}
+
+function save(){
+  try{
+    localStorage.setItem(STORE_KEY, JSON.stringify({
+      answers: readAnswers(),
+      fields: readFields(),
+      at: Date.now()
+    }));
+  }catch(err){}
+}
+
+function restore(){
+  let data = null;
+  try{ data = JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); }catch(err){}
+  if(!data) return;
+  const ans = data.answers || {};
+  document.querySelectorAll('input[data-qid]').forEach(function(inp){
+    const rec = ans[inp.dataset.qid];
+    if(!rec) return;
+    const val = inp.dataset.val;
+    if(rec.yn !== undefined) inp.checked = (rec.yn === val);
+    else if(rec.picks) inp.checked = rec.picks.indexOf(val) > -1;
+    syncOpt(inp);
+  });
+  const fields = data.fields || {};
+  document.querySelectorAll('[data-key]').forEach(function(el){
+    if(fields[el.dataset.key] !== undefined) el.value = fields[el.dataset.key];
+  });
+  document.querySelectorAll('input[data-qid]').forEach(function(i){
+    const card = i.closest('.q');
+    if(card && i.checked) card.classList.add('is-answered');
+  });
+  document.querySelectorAll('.q').forEach(function(card){
+    const any = Array.prototype.some.call(card.querySelectorAll('input[data-qid]'), function(i){ return i.checked; });
+    const detail = card.querySelector('.q__detail[data-detail-for]');
+    if(detail) detail.classList.toggle('is-visible', any);
+  });
+  document.querySelectorAll('textarea').forEach(autoGrow);
+}
+
+/* ==================== ДЕЙСТВИЯ ==================== */
+function actionPrint(){ window.print(); }
+
+function buildText(){
+  const st = evaluate(), fields = readFields(), ans = readAnswers();
+  const L = [];
+  L.push('АНТИВОЗРАСТНОЙ ОПРОСНИК');
+  L.push('='.repeat(52));
+  L.push('Фамилия и имя: ' + (fields.name || '—'));
+  L.push('Дата рождения: ' + (fields.dob || '—') + (fields.dob ? ' (' + ageText(fields.dob).replace('Возраст: ','') + ')' : ''));
+  L.push('Дата заполнения: ' + (fields.filldate || '—'));
+  L.push('Контакт: ' + (fields.contact || '—'));
+  L.push('Индекс благополучия: ' + st.score + '%  ·  отвечено ' + st.answeredTotal + ' из ' + TOTAL_Q);
+  L.push('');
+
+  SECTIONS.forEach(function(sec){
+    L.push('');
+    L.push('БЛОК ' + sec.num + ' · ' + sec.title.toUpperCase());
+    L.push('-'.repeat(52));
+    sec.questions.forEach(function(q, i){
+      const qid = sec.id + '-' + (i+1);
+      const type = q.type || 'yn';
+      let answer = '— нет ответа —';
+      if(type === 'yn'){
+        const rec = ans[qid];
+        if(rec) answer = (rec.yn === 'yes') ? 'Да' : 'Нет';
+      } else if(type === 'pick'){
+        const rec = ans[qid];
+        if(rec){
+          const picked = rec.picks.filter(function(p){ return p !== 'none'; });
+          answer = picked.length ? picked.map(function(p){ return q.options[+p]; }).join(', ') : 'ничего из перечисленного';
+        }
+      } else if(type === 'text'){
+        answer = (fields[qid] || '').trim() || '— нет ответа —';
+      }
+      L.push((i+1) + '. ' + q.t);
+      L.push('   Ответ: ' + answer);
+      const note = (fields[qid + '-note'] || '').trim();
+      if(note) L.push('   Комментарий: ' + note.replace(/\n/g, ' / '));
+    });
+  });
+
+  L.push('');
+  L.push('');
+  L.push('ИТОГИ ПО БЛОКАМ');
+  L.push('-'.repeat(52));
+  st.per.forEach(function(r){
+    L.push('Блок ' + r.sec.num + ' · ' + r.sec.title + ': ' +
+      (r.score === null ? '—' : r.score + '%') +
+      ' (отвечено ' + r.answered + ' из ' + r.total + ', спорных ответов: ' + r.risks.length + ')');
+  });
+
+  const withRisks = st.per.filter(function(r){ return r.risks.length; });
+  if(withRisks.length){
+    L.push('');
+    L.push('ОТВЕТЫ, КОТОРЫЕ СТОИТ ОБСУДИТЬ СО СПЕЦИАЛИСТОМ');
+    L.push('-'.repeat(52));
+    withRisks.forEach(function(r){
+      L.push('');
+      L.push('Блок ' + r.sec.num + ' · ' + r.sec.title);
+      r.risks.forEach(function(t){ L.push('  · ' + t); });
+    });
+  }
+
+  const comments = (fields.comments || '').trim();
+  if(comments){
+    L.push('');
+    L.push('ДОПОЛНИТЕЛЬНЫЕ КОММЕНТАРИИ');
+    L.push('-'.repeat(52));
+    L.push(comments);
+  }
+
+  L.push('');
+  L.push('Опросник — инструмент самонаблюдения, а не диагноз.');
+  return '\uFEFF' + L.join('\r\n') + '\r\n';
+}
+
+function actionDownload(){
+  const text = buildText();
+  const blob = new Blob([text], {type:'text/plain;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const fields = readFields();
+  const who = (fields.name || 'ответы').toString().trim().replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, '-');
+  a.href = url;
+  a.download = 'антивозрастной-опросник-' + (who || 'ответы') + '.txt';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+}
+
+function actionReset(){
+  if(!window.confirm('Очистить все ответы? Это действие нельзя отменить.')) return;
+  try{ localStorage.removeItem(STORE_KEY); }catch(err){}
+  window.location.reload();
+}
+
+/* Отправка ответов: на телефоне — меню «Поделиться» с файлом
+   (Telegram, WhatsApp, почта), иначе — скачивание файла. */
+function actionSend(){
+  const text = buildText();
+  const fields = readFields();
+  const who = (fields.name || 'ответы').toString().trim().replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, '-');
+  const fname = 'антивозрастной-опросник-' + (who || 'ответы') + '.txt';
+  let file = null;
+  try{ file = new File([text], fname, {type:'text/plain'}); }catch(err){}
+  if(file && navigator.canShare && navigator.canShare({files:[file]})){
+    navigator.share({files:[file], title:'Антивозрастной опросник', text:'Ответы на опросник: ' + (fields.name || '')})
+      .catch(function(){});
+    return;
+  }
+  actionDownload();
+  window.alert('Файл с ответами скачан — отправьте его специалисту, который дал вам ссылку на опросник.');
+}
+
+const ACTIONS = { print: actionPrint, download: actionDownload, reset: actionReset, send: actionSend };
+
+function bindActions(){
+  document.querySelectorAll('[data-action]').forEach(function(btn){
+    if(btn.dataset.bound === '1') return;
+    btn.dataset.bound = '1';
+    btn.addEventListener('click', function(){
+      const fn = ACTIONS[btn.dataset.action];
+      if(fn) fn();
+    });
+  });
+}
+
+/* ==================== СТАРТ ==================== */
+function todayISO(){
+  const d = new Date();
+  const p = function(n){ return (n < 10 ? '0' : '') + n; };
+  return d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate());
+}
+
+function init(){
+  document.getElementById('hero-art').innerHTML = heroArt();
+  document.getElementById('sec-nav').innerHTML = navHTML();
+  document.getElementById('meta-fields').innerHTML = metaHTML();
+  document.getElementById('sections').innerHTML = sectionsHTML();
+
+  restore();
+
+  const dateEl = document.querySelector('[data-key="filldate"]');
+  if(dateEl && !dateEl.value) dateEl.value = todayISO();
+
+  document.addEventListener('change', onChange);
+  document.addEventListener('input', onInput);
+  window.addEventListener('beforeunload', save);
+  bindActions();
+  updateUI();
+
+  document.querySelectorAll('textarea').forEach(autoGrow);
+}
+
+/* экспорт для внешних проверок */
+if(typeof window !== 'undefined'){
+  window.__AQ = { SECTIONS: SECTIONS, sectionsHTML: sectionsHTML, navHTML: navHTML, metaHTML: metaHTML, heroArt: heroArt, TOTAL_Q: TOTAL_Q, evaluate: evaluate };
+}
+if(typeof document !== 'undefined') init();
+
+})();
+</script>
+</body>
+</html>
